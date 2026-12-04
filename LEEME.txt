@@ -1,0 +1,95 @@
+CloiShop 1.2 - Proyecto escolar Android
+=================================
+
+Abre esta carpeta (cloiShop) desde Android Studio y sincroniza Gradle.
+Lenguaje: Kotlin. Interfaz: Jetpack Compose. Persistencia: Room 2.8.4.
+Dispositivo mínimo: Android 10 (API 29).
+
+COMPILACIÓN
+En la terminal del proyecto:
+    gradlew.bat :app:assembleDebug
+Resultado:
+    app/build/outputs/apk/debug/app-debug.apk
+También puedes ejecutar COMPILAR_APK.bat.
+
+PRIMER USO
+Cliente: crea una cuenta desde Crear una cuenta.
+Administrador inicial: admin@cloishop.test
+Contraseña del administrador: CloiAdmin2026!
+El rol se guarda en Room; el registro público siempre crea clientes.
+Usa un correo ficticio válido y una contraseña de 8 caracteres como mínimo.
+Los datos se guardan solo en el dispositivo; no se sincronizan con internet.
+Cerrar sesión conserva los datos. Eliminar la cuenta borra sus datos relacionados.
+
+FUNCIONES
+- Configuración desde login o Cuenta: tema claro, oscuro o del dispositivo;
+  idioma español o inglés. Preferencias guardadas entre aperturas.
+- Registro, login, sesión local y perfil editable/eliminable.
+- Catálogo de 12 prendas para mujer y hombre, búsqueda y filtros.
+- Detalle, tallas XS a XL y selección de cantidad (1 a 10).
+- Carrito: agregar, consultar, cambiar talla/cantidad y quitar.
+- Direcciones: agregar, consultar, editar y eliminar.
+- Pedidos: crear desde carrito, consultar, editar nota/dirección y eliminar.
+- Cliente: consulta de estados y guías desde Mis envíos.
+- Administrador: una pantalla con secciones Prendas y Pedidos.
+- Publicar/editar prendas, tomar o elegir foto, precio, descripción y tallas.
+- Ocultar y volver a publicar prendas sin borrar compras anteriores.
+- Consultar compras de todas las cuentas y actualizar sus estados y guías.
+- Roles Cliente y Administrador. Catálogo inicial de 12 prendas y publicaciones nuevas.
+- No hay pagos, envíos ni conexiones comerciales reales.
+
+CINCO ENTIDADES CON CRUD
+Usuarios, direcciones, artículos del carrito, pedidos y envíos.
+Además existen productos y detalles de pedido: siete tablas en total.
+Los clientes solo editan/eliminan pedidos Recibidos o Empaquetando.
+Para demostrar CRUD de pedidos como cliente, hazlo antes de que el administrador marque Enviado.
+Eliminar una guía desde el administrador devuelve el pedido a Recibido.
+
+ESTRUCTURA
+MainActivity inicia la app.
+ui/AppNavigation conecta las pantallas.
+ui/*Screens y Components construyen las pantallas y las ilustraciones.
+ShopViewModel expone los datos y coordina las acciones.
+data/ShopRepository valida datos y confirma compras en transacciones.
+data/ShopDao define las consultas; Entities y ShopDatabase definen las tablas.
+app/schemas contiene el esquema exportado de Room.
+
+PRUEBAS
+Con un teléfono o emulador Android conectado:
+    gradlew.bat :app:connectedDebugAndroidTest
+Análisis estático:
+    gradlew.bat :app:lintDebug
+Las pruebas de repositorio cubren CRUD, validaciones, aislamiento por cuenta,
+transacciones, borrado en cascada y persistencia al reabrir la base.
+La prueba de interfaz recorre el registro y las cinco gestiones desde pantallas.
+Ejecutar la prueba de interfaz con la app sin una sesión iniciada.
+
+DRIVE Y QR
+Sube el APK, el proyecto ZIP y el PDF a una carpeta de Drive.
+Comparte como Cualquier persona con el enlace, rol Lector.
+El QR debe contener la URL real de esa carpeta, no una ruta local.
+Comprueba descarga e instalación desde otro dispositivo.
+Consulta documentacion/CloiShop_Investigacion_Plan_y_Guia.pdf para la
+investigación, el plan y el guion de evaluación de la versión 1.2.
+ACTUALIZACION_ADMIN.txt explica los roles y el seguimiento actuales.
+
+REVISIÓN Y SINCRONIZACIÓN EN ANDROID STUDIO
+Si el editor marca referencias sin resolver después de abrir o actualizar
+el proyecto, usa File > Sync Project with Gradle Files (Ctrl+Shift+O).
+La revisión corrigió la sincronización que faltaba en el editor, centralizó
+las dependencias y eliminó recursos de la plantilla que ya no se usan.
+La base de datos y la sesión no se incluyen en copias de seguridad ni
+transferencias automáticas entre dispositivos.
+Los datos temporales de pantallas cerradas se limpian para que otra cuenta
+no reciba resultados de una sesión anterior.
+Las pruebas incluyen ShopSessionTest para comprobar este comportamiento.
+Las versiones están fijadas en gradle/libs.versions.toml; los avisos sobre
+versiones más nuevas son sugerencias de mantenimiento.
+
+ACTUALIZACIÓN 1.2
+Consulta ACTUALIZACION_ADMIN.txt para la prueba completa entre cuentas.
+La base de Room pasa de versión 1 a 2 mediante migración conservando datos.
+La actualización agrega un panel de administración a las 13 pantallas del cliente.
+Las fotos se copian al almacenamiento privado de la app. No se incluyen
+en el APK ni se comparten entre dispositivos: forman parte de los datos locales.
+El administrador y el cliente de la demostración usan la misma instalación.

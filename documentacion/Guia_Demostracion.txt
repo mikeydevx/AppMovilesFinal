@@ -1,0 +1,63 @@
+CloiShop 1.2 - Administración de prendas y pedidos
+4 de diciembre de 2026
+
+ACCESO
+Administrador: admin@cloishop.test
+Contraseña: CloiAdmin2026!
+El registro de cuentas normales siempre crea un cliente.
+
+UNA PANTALLA DE ADMINISTRACIÓN
+La cuenta de administrador abre un panel con dos secciones:
+Prendas: lista de publicaciones, formulario de nueva prenda y edición.
+Pedidos: compras de todos los clientes con datos, prendas, domicilio y estado.
+La selección de sección y los formularios se resuelven dentro del mismo panel.
+
+PUBLICAR ROPA
+1. Inicia sesión como administrador y pulsa Publicar prenda.
+2. Usa Tomar foto para abrir la cámara del dispositivo o Elegir foto.
+3. Completa nombre, características, precio MXN, colección, categoría y tallas.
+4. Pulsa Publicar en catálogo. La publicación aparece en el catálogo del cliente.
+5. Puedes editar una publicación u ocultarla. Ocultar conserva pedidos anteriores.
+
+PRUEBA ENTRE DOS CUENTAS, EN EL MISMO DISPOSITIVO
+1. Publica una prenda con foto como administrador.
+2. Cierra sesión y crea o abre una cuenta de cliente.
+3. La prenda nueva aparece primero en Inicio y Catálogo; también se puede buscar.
+4. Elige talla, agrega al carrito, guarda una dirección y confirma un pedido.
+5. Cierra sesión e inicia como administrador. En Pedidos aparece esa compra.
+6. Gestionar pedido permite elegir Recibido, Empaquetando, Enviado,
+   En camino o Entregado.
+7. Desde Enviado es obligatorio registrar paquetería y número de guía.
+8. Vuelve al cliente. Mis pedidos y Mis envíos muestran el estado actualizado.
+
+PERMISOS
+Solo un administrador puede publicar, editar u ocultar ropa, modificar estados,
+crear/editar guías o eliminarlas. También se comprueba en el repositorio.
+El cliente mantiene su cuenta, direcciones, carrito y consulta de sus pedidos.
+Puede editar nota/dirección o eliminar un pedido Recibido o Empaquetando.
+El cliente no puede cambiar sus estados de seguimiento ni sus guías.
+
+PERSISTENCIA Y ACTUALIZACIÓN
+Se conserva Room local, sin servidor. Otra cuenta de la misma instalación
+comparte catálogo y fotos; cada cliente consulta únicamente sus compras.
+Las fotos se normalizan, reducen y guardan como archivos JPEG privados,
+y Room guarda el nombre del archivo. Persisten entre sesiones y reinicios.
+No se requiere acceso general a las fotos del dispositivo: solo se importa
+la foto que se captura o el archivo que se selecciona.
+La migración 1 a 2 conserva las cuentas, prendas, direcciones, carrito y pedidos.
+Los estados antiguos se adaptan: Pendiente pasa a Recibido y En preparación
+pasa a Empaquetando. Los pedidos enviados/entregados conservan su estado.
+Las guías se gestionan desde administración; no hay integración comercial.
+
+ARCHIVOS PRINCIPALES
+ui/AdminScreen.kt: el panel único, publicación y gestión de pedidos.
+data/ProductPhotos.kt: captura/importación y almacenamiento privado de fotos.
+data/AdminAccount.kt: cuenta inicial para la demostración local.
+data/ShopRepository.kt: validaciones, permisos y escrituras en transacciones.
+data/ShopDatabase.kt: migración de Room 1 a 2.
+ui/ShippingScreens.kt: seguimiento de solo consulta para el cliente.
+
+Referencias técnicas oficiales utilizadas:
+https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.TakePicture
+https://developer.android.com/training/data-storage/room/migrating-db-versions
+https://developer.android.com/jetpack/androidx/releases/exifinterface

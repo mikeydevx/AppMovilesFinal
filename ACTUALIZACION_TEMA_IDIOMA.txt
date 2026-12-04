@@ -1,0 +1,50 @@
+CloiShop 1.1 - Apariencia e idioma
+================================
+
+CÓMO USARLO
+Desde Iniciar sesión: pulsa Configuración, encima del formulario.
+Con sesión iniciada: Cuenta > Configuración.
+Elige Usar el tema del dispositivo, Claro u Oscuro.
+En Idioma elige Español o English. Los cambios se aplican al seleccionarlos.
+Pulsa Listo / Done para volver. Las preferencias se conservan al cerrar la
+app y al cerrar sesión. La cuenta, el carrito y los pedidos se conservan.
+
+QUÉ SE IMPLEMENTÓ
+- Dos paletas de Material 3, con fondos, textos, tarjetas, campos, diálogos,
+  navegación e iconos de las barras del sistema adecuados para cada modo.
+- Tema automático con isSystemInDarkTheme, como en las prácticas previas.
+- Preferencia de apariencia en SharedPreferences, separada de la sesión.
+- 251 recursos traducidos en res/values/strings.xml (español) y
+  res/values-en/strings.xml (inglés), consumidos con stringResource.
+- Traducción de registro, login, las pantallas de compra y cuenta,
+  formularios, mensajes de validación, avisos, estados y catálogo.
+- Nombres y descripciones de las 12 prendas disponibles en ambos idiomas.
+  La búsqueda utiliza el nombre del idioma mostrado.
+- AppCompatDelegate.setApplicationLocales y AppCompatActivity para cambiar
+  el idioma en Android 10 y posteriores; AndroidX guarda la elección en
+  Android 12 y anteriores y Android lo hace desde Android 13.
+- locales_config.xml declara español e inglés para los ajustes de Android.
+- Fechas adaptadas al idioma. La moneda sigue siendo MXN.
+- No se traducen los datos escritos por el cliente (nombre, dirección,
+  notas, alias o paquetería); el contenido de Room se conserva.
+- Se mantienen las 13 pantallas. Configuración es un diálogo accesible
+  desde dos pantallas y no agrega otra ruta de navegación.
+
+ARCHIVOS PARA EXPLICARLO EN CLASE
+MainActivity.kt: observa la preferencia y aplica el tema y las barras.
+AppSettings.kt: enum del tema y almacenamiento de la preferencia.
+ui/theme/Theme.kt: lightColorScheme y darkColorScheme.
+ui/SettingsDialog.kt: opciones de apariencia e idioma.
+res/values/strings.xml y res/values-en/strings.xml: textos traducidos.
+ui/LocalizedContent.kt: etiquetas estables y productos traducidos.
+ShopViewModel.kt y data/ShopValidationException.kt: mensajes por recurso.
+
+Documentación de referencia:
+https://developer.android.com/guide/topics/resources/app-languages
+
+PRUEBA AUTOMATIZADA AGREGADA
+ShopSettingsTest cambia español/claro a inglés/oscuro con un artículo en
+el carrito; recrea la Activity; comprueba persistencia, búsqueda y filtros;
+crea un pedido y un envío en inglés; vuelve a español/claro y comprueba
+los datos; elige tema del dispositivo y elimina la cuenta de prueba.
+El resultado de la ejecución se registra en Validacion_CloiShop.txt.

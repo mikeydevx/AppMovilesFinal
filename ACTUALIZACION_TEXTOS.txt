@@ -1,0 +1,27 @@
+CloiShop - Actualización de presentación para clientes
+30 de noviembre de 2026
+
+Se sustituyeron los textos de todas las pantallas que hacían referencia a
+un proyecto escolar, demostración, simulación u operaciones ficticias.
+
+Ejemplos:
+- Realizar pedido.
+- Tu pedido tiene un total de ... ¿Deseas confirmarlo?
+- Tu pedido se registró correctamente.
+- Nuevo envío, Paquetería y Número de guía.
+- Seguimiento de tus pedidos.
+
+Se retiraron del acceso, registro, catálogo, perfil, carrito, pedidos y envíos
+los avisos académicos y las referencias técnicas a Kotlin y Room.
+Las etiquetas antiguas de paquetería se presentan sin el sufijo anterior.
+La lógica de compras, la base local y las cinco gestiones CRUD se conservan.
+No se integraron servicios de pagos, servidores ni paqueterías externas.
+La documentación académica permanece separada de las pantallas de la app.
+
+VALIDACIÓN DE ESTA ACTUALIZACIÓN
+Auditoría de los textos de interfaz: correcta.
+Compilación del APK y de la prueba de interfaz con el nuevo botón: correcta.
+Android Lint: 0 errors, 8 warnings.
+La prueba de interfaz existente se ajustó al botón Realizar pedido.
+Esta revisión cambia contenido de presentación; no se repitieron las siete
+pruebas Android de la revisión funcional anterior.

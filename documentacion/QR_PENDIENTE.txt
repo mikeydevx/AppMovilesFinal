@@ -1,0 +1,7 @@
+﻿QR DE CLOISHOP - PENDIENTE
+
+Pendiente por indicación del equipo: todavía no se proporcionó el enlace.
+Primero sube la entrega a una carpeta pública de Google Drive.
+El QR debe contener la URL de ESA CARPETA, con permiso de Lector.
+Después guarda el QR como QR_CloiShop.png en esta carpeta.
+Comprueba que al escanearlo se pueda descargar e instalar CloiShop.apk.

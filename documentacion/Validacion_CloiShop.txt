@@ -1,0 +1,65 @@
+CloiShop 1.2 - Validación de administración y clientes
+4 de diciembre de 2026
+
+ENTREGA ACTUAL
+CloiShop_Admin_Cliente.apk contiene ambos roles en la misma aplicación.
+CloiShop_Proyecto_Admin_Cliente.zip contiene el proyecto Kotlin completo.
+Administrador inicial: admin@cloishop.test
+Contraseña: CloiAdmin2026!
+Las cuentas creadas desde el registro público siempre son clientes.
+
+CAMBIOS COMPROBADOS
+- Panel de administración único con secciones Prendas y Pedidos.
+- Publicación y edición de nombre, características, precio, colección,
+  categoría, tallas e imagen. Ocultar y volver a publicar sin perder compras.
+- Foto desde cámara del dispositivo o importación de una imagen seleccionada.
+- Almacenamiento privado de fotos JPEG, reducción de tamaño y orientación EXIF.
+- Catálogo compartido entre las cuentas de la misma instalación.
+- Compras de todos los clientes visibles únicamente para el administrador.
+- Estados: Recibido, Empaquetando, Enviado, En camino y Entregado.
+- Paquetería y guía obligatorias a partir de Enviado.
+- El cliente consulta sus estados y sus guías, sin poder modificarlos.
+- Se conservan el tema claro/oscuro/del sistema y los idiomas español/inglés.
+- Room versión 2 con migración desde versión 1, sin borrado destructivo.
+
+COMPILACIÓN Y ANÁLISIS
+assembleDebug, assembleDebugAndroidTest y lintDebug: correctos.
+Android Lint: 0 errores, 9 advertencias sobre versiones de dependencias.
+APK firmado y verificado con apksigner.
+Se comprobó que DEX, recursos y manifiesto del APK entregado coinciden
+con el APK producido por Gradle (367 archivos verificados).
+
+PRUEBAS AUTOMATIZADAS EN ANDROID 16 / API 36
+14 pruebas distintas aprobadas, ejecutadas por grupos:
+- ShopRepositoryTest: 5 pruebas de CRUD, validaciones y transacciones.
+- ShopSessionTest: 1 prueba de separación entre cuentas.
+- AdminRepositoryTest: 4 pruebas de roles, publicación, fotos y pedidos.
+- ShopMigrationTest: 1 prueba con una base real del esquema anterior,
+  conservando acceso, carrito, pedido, guía y observaciones al migrar.
+- ShopJourneyTest: 1 recorrido completo del cliente.
+- AdminJourneyTest: 1 recorrido administrador -> cliente -> administrador
+  -> cliente: publicación con imagen, compra, empaquetado, envío y consulta.
+- ShopSettingsTest: 1 recorrido de tema e idioma, reinicios de actividad,
+  carrito, pedido y seguimiento en inglés y español.
+En la prueba de galería se controla el selector de imagen; el almacenamiento,
+la publicación y el resto del recorrido se ejecutan en la aplicación real.
+
+COMPROBACIÓN MANUAL ADICIONAL
+Se abrió la cámara nativa del emulador desde Tomar foto, se tomó y confirmó
+una captura, se importó al formulario y se publicó la prenda. La publicación
+y la imagen siguieron presentes después de detener y abrir la aplicación.
+La cámara del emulador utiliza una escena de prueba, no una prenda física.
+No se ha probado en un teléfono físico ni publicado esta versión en Drive.
+
+ALCANCE DE LA DEMOSTRACIÓN
+Room y las fotos son locales. Administrador y cliente deben probarse
+cambiando de cuenta en el mismo dispositivo y la misma instalación.
+Instalar el APK en dos dispositivos no sincroniza sus productos ni pedidos.
+La migración no requiere desinstalar la aplicación existente.
+La carpeta del proyecto y el APK no incluyen cuentas ni fotos de pruebas.
+El administrador inicial y el catálogo base se crean al iniciar la aplicación.
+
+DOCUMENTACIÓN
+ACTUALIZACION_ADMIN.txt explica la demostración y los archivos principales.
+Los PDF anteriores describen las entregas previas. El flujo de seguimiento
+actual sustituye al editor de envíos que antes tenía la cuenta del cliente.

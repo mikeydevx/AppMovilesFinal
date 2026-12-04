@@ -1,0 +1,41 @@
+CloiShop - Correcciones y revisión
+30 de noviembre de 2026
+
+1. ANDROID STUDIO
+Se identificaron los dos errores de la captura: Unresolved reference compose
+(en lifecycle.viewmodel.compose) y Unresolved reference viewModel.
+Se sincronizó el proyecto con Gradle y se recargaron los archivos del disco.
+El panel Project Errors terminó mostrando No errors found by the IDE.
+
+2. CÓDIGO Y CONFIGURACIÓN
+- Dependencias y KSP centralizados en gradle/libs.versions.toml.
+- Actualización de los iconos obsoletos a sus variantes AutoMirrored.
+- Corrección del orden del parámetro Modifier en el campo reutilizable.
+- Preferencias de sesión actualizadas al uso de la extensión KTX.
+- Eliminación de colores e iconos sin uso que pertenecían a la plantilla.
+- Eliminación de la etiqueta duplicada del manifiesto.
+- Reglas explícitas que excluyen los datos de la app de respaldos y
+  transferencias automáticas, manteniendo la persistencia local.
+- Barras del sistema configuradas para conservar iconos legibles con la
+  interfaz clara, incluso cuando el dispositivo usa modo oscuro.
+- Limpieza inmediata de los datos temporales de las pantallas cerradas,
+  evitando reutilizar listas de una cuenta en otra sesión.
+- Nueva prueba ShopSessionTest para comprobar la separación entre cuentas.
+
+3. RESULTADOS
+Compilación del APK y de las pruebas: correcta.
+Prueba local de Gradle: correcta.
+Android Lint: 0 errors, 8 warnings. Antes había 32 advertencias.
+Las ocho restantes indican versiones más nuevas disponibles de dependencias;
+se mantienen las versiones verificadas con el Android Studio instalado.
+El corrector del editor puede señalar palabras españolas de comentarios;
+esas observaciones de ortografía no son errores de compilación.
+
+Pruebas en Android 16 / API 36: 7 correctas y 0 fallidas.
+Cinco pruebas del repositorio, una de separación entre sesiones y un recorrido
+completo de la aplicación. Se ejecutaron con modo oscuro del sistema activado.
+La pantalla del emulador es de 720 x 1280; la aplicación conserva su tema claro.
+
+La base de datos mantiene su esquema de Room versión 1. Estas correcciones
+no requieren borrar los datos del usuario al actualizar el APK.
+No se ha probado en un teléfono físico ni publicado en Drive.

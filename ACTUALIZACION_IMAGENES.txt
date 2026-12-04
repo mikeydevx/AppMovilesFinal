@@ -1,0 +1,15 @@
+CloiShop - Proporciones de las imágenes de producto
+2 de diciembre de 2026
+
+Se corrigió el dibujo de las prendas para conservar sus proporciones.
+Antes, el ancho y el alto se escalaban de forma independiente: en una
+pantalla ancha la playera quedaba aplastada y estirada horizontalmente.
+Ahora se utiliza una escala uniforme sobre una ilustración de 360 x 440,
+centrada dentro del espacio disponible, sin recortes ni deformaciones.
+La corrección es compartida por el detalle, el catálogo y el carrito.
+
+Validación: APK compilado correctamente. Se comprobó visualmente el detalle,
+el catálogo y el carrito en un emulador de 1200 x 2000 con densidad 240,
+equivalente a las dimensiones de la tableta de la captura.
+Se verificó también agregar una talla al carrito con el total correcto.
+No se modificó la base de datos, la navegación ni el flujo de compra.
