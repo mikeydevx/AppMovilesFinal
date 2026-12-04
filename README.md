@@ -1,6 +1,6 @@
 # CloiShop
 
-Proyecto final de Aplicaciones Móviles: una tienda de ropa para mujer y hombre, desarrollada con **Kotlin, Jetpack Compose y Room**. Versión 1.2.
+Proyecto final de Aplicaciones Móviles: una tienda de ropa para mujer y hombre, desarrollada con **Kotlin, Jetpack Compose y Room**. Versión 1.3.
 
 ## Abrir y ejecutar
 
@@ -33,7 +33,8 @@ Son credenciales de demostración para este proyecto escolar.
 - Pedidos y consulta de seguimiento por cliente.
 - Panel único del administrador con secciones **Prendas** y **Pedidos**.
 - Publicación y edición con cámara o galería, características, precio y tallas.
-- Ocultar o volver a publicar ropa conservando las compras anteriores.
+- Ocultar, volver a publicar o eliminar definitivamente una prenda, con confirmación.
+- El borrado retira la prenda de los carritos y conserva los datos históricos de pedidos.
 - Consulta de pedidos de todos los clientes y actualización de estados y guías.
 - Estados: **Recibido, Empaquetando, Enviado, En camino y Entregado**.
 - Tema claro, oscuro o del dispositivo; interfaz en español e inglés.
@@ -65,7 +66,7 @@ El instalador se genera en `app/build/outputs/apk/debug/app-debug.apk`. También
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-Las pruebas de interfaz requieren un emulador o dispositivo de pruebas, sin una sesión iniciada. Se aprobaron 14 pruebas distintas por grupos y se verificó la captura nativa con cámara en emulador. El informe incluye las condiciones de ejecución y el alcance de la revisión.
+Las pruebas de interfaz requieren un emulador o dispositivo de pruebas, sin una sesión iniciada. Se aprobaron pruebas de datos, permisos, borrado, migraciones y recorridos por grupos y se verificó la captura nativa con cámara en emulador. El informe incluye las condiciones de ejecución y el alcance de la revisión.
 
 ## Código y documentación
 
@@ -77,7 +78,7 @@ Las pruebas de interfaz requieren un emulador o dispositivo de pruebas, sin una 
 | `ui/*Screens.kt` | Pantallas del cliente. |
 | `ShopViewModel.kt` | Sesión, estado y coordinación de acciones. |
 | `data/ShopRepository.kt` | Validaciones, permisos y transacciones. |
-| `data/ShopDao.kt`, `Entities.kt`, `ShopDatabase.kt` | Consultas, tablas y migración de Room 1 a 2. |
+| `data/ShopDao.kt`, `Entities.kt`, `ShopDatabase.kt` | Consultas, tablas y migración de Room 1 y 2 a 3. |
 | `data/ProductPhotos.kt` | Captura, importación y almacenamiento de fotos. |
 | `app/schemas` | Esquemas de Room. |
 | `app/src/androidTest` | Pruebas de datos, migración y recorridos de interfaz. |
@@ -89,4 +90,6 @@ Las pruebas de interfaz requieren un emulador o dispositivo de pruebas, sin una 
 
 ## Entrega al profesor
 
-El APK, el proyecto y la documentación se entregan mediante una carpeta pública de Drive. El QR debe abrir esa carpeta. **El enlace de Drive y el QR siguen pendientes**; consulta [QR_PENDIENTE.txt](documentacion/QR_PENDIENTE.txt).
+El APK, el proyecto y la documentación se entregan mediante una carpeta pública de Drive. El QR debe abrir esa carpeta. El enlace ya está codificado en [QR_CloiShop.png](documentacion/QR_CloiShop.png). Sustituye el APK anterior en [la carpeta de Drive](https://drive.google.com/drive/folders/1_CxjPOhS92lJ8_ijLiMfvdndBBKoluYD?usp=drive_link) por la versión 1.3 y verifica la descarga.
+
+La versión 1.3 incorpora `estado_catalogo`, una tabla auxiliar para recordar la inicialización y asignar IDs sin reutilizarlos. Los pedidos guardan sus datos históricos aunque se elimine una publicación.

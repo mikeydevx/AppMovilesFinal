@@ -25,7 +25,7 @@
     <string name="my_shipments">My shipments</string>
     <string name="shipments_hint">Track your orders</string>
     <string name="logout">Sign out</string>
-    <string name="brand_footer">CloiShop 1.2\nYour style. Your rules.</string>
+    <string name="brand_footer">CloiShop 1.3\nYour style. Your rules.</string>
     <string name="logout_title">Sign out?</string>
     <string name="logout_message">Your information will be saved for your next visit.</string>
     <string name="profile_subtitle">Update your details whenever you need to.</string>
@@ -313,4 +313,8 @@
     <string name="camera_unavailable">We could not open the camera. You can use Choose photo.</string>
     <string name="photo_unavailable">Photo unavailable</string>
     <string name="publish_catalog">Publish to catalog</string>
+    <string name="delete_product_label">Delete %1$s</string>
+    <string name="delete_product_title">Delete this item?</string>
+    <string name="delete_product_message">“%1$s” will be permanently removed from publications and shopping carts. Previous orders will keep the name, size, quantity and purchase price. This action cannot be undone.</string>
+    <string name="product_deleted">Item deleted</string>
 </resources>

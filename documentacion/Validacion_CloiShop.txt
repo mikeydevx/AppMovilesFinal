@@ -1,65 +1,39 @@
-CloiShop 1.2 - Validación de administración y clientes
+﻿CLOISHOP 1.3 - BORRADO DEFINITIVO DE PRENDAS
 4 de diciembre de 2026
 
-ENTREGA ACTUAL
-CloiShop_Admin_Cliente.apk contiene ambos roles en la misma aplicación.
-CloiShop_Proyecto_Admin_Cliente.zip contiene el proyecto Kotlin completo.
-Administrador inicial: admin@cloishop.test
-Contraseña: CloiAdmin2026!
-Las cuentas creadas desde el registro público siempre son clientes.
+Administrador > Prendas > Tus publicaciones > Eliminar.
+El diálogo permite cancelar con Conservar o confirmar con Eliminar.
+Se elimina la fila del producto, sus artículos en todos los carritos y su foto
+privada si no está compartida por otra publicación.
+Los pedidos y sus detalles históricos, estados y guías se conservan.
+El catálogo inicial se carga una sola vez. Una prenda borrada no reaparece
+al reiniciar y los identificadores no se reutilizan.
 
-CAMBIOS COMPROBADOS
-- Panel de administración único con secciones Prendas y Pedidos.
-- Publicación y edición de nombre, características, precio, colección,
-  categoría, tallas e imagen. Ocultar y volver a publicar sin perder compras.
-- Foto desde cámara del dispositivo o importación de una imagen seleccionada.
-- Almacenamiento privado de fotos JPEG, reducción de tamaño y orientación EXIF.
-- Catálogo compartido entre las cuentas de la misma instalación.
-- Compras de todos los clientes visibles únicamente para el administrador.
-- Estados: Recibido, Empaquetando, Enviado, En camino y Entregado.
-- Paquetería y guía obligatorias a partir de Enviado.
-- El cliente consulta sus estados y sus guías, sin poder modificarlos.
-- Se conservan el tema claro/oscuro/del sistema y los idiomas español/inglés.
-- Room versión 2 con migración desde versión 1, sin borrado destructivo.
+RESULTADOS DE ESTA ACTUALIZACIÓN
+Compilación de aplicación, pruebas y Android Lint: correctos.
+10 pruebas aprobadas en Android 16 / API 36:
+- 7 pruebas de administración: permisos, publicación, pedidos, validaciones,
+  borrado con historial y carritos, catálogo vacío e IDs, y fotos compartidas.
+- Migración de base versión 1 a 3 conservando datos anteriores.
+- Migración de base versión 2 a 3, borrado y reapertura sin recrear prendas.
+- Recorrido de interfaz: publicar, comprar, enviar, cancelar y confirmar
+  borrado, reiniciar y consultar el pedido y su guía como cliente.
+El directorio de fotos quedó vacío después del borrado de la publicación de prueba.
+Se verifica la firma del APK y la igualdad de DEX, manifiesto y recursos con Gradle.
 
-COMPILACIÓN Y ANÁLISIS
-assembleDebug, assembleDebugAndroidTest y lintDebug: correctos.
-Android Lint: 0 errores, 9 advertencias sobre versiones de dependencias.
-APK firmado y verificado con apksigner.
-Se comprobó que DEX, recursos y manifiesto del APK entregado coinciden
-con el APK producido por Gradle (367 archivos verificados).
+Las pruebas previas de tema/idioma, cliente y cámara corresponden a la versión
+1.2. Esta revisión mantiene sus funciones y añade el borrado del administrador.
+No se ha probado la versión 1.3 en un teléfono físico.
 
-PRUEBAS AUTOMATIZADAS EN ANDROID 16 / API 36
-14 pruebas distintas aprobadas, ejecutadas por grupos:
-- ShopRepositoryTest: 5 pruebas de CRUD, validaciones y transacciones.
-- ShopSessionTest: 1 prueba de separación entre cuentas.
-- AdminRepositoryTest: 4 pruebas de roles, publicación, fotos y pedidos.
-- ShopMigrationTest: 1 prueba con una base real del esquema anterior,
-  conservando acceso, carrito, pedido, guía y observaciones al migrar.
-- ShopJourneyTest: 1 recorrido completo del cliente.
-- AdminJourneyTest: 1 recorrido administrador -> cliente -> administrador
-  -> cliente: publicación con imagen, compra, empaquetado, envío y consulta.
-- ShopSettingsTest: 1 recorrido de tema e idioma, reinicios de actividad,
-  carrito, pedido y seguimiento en inglés y español.
-En la prueba de galería se controla el selector de imagen; el almacenamiento,
-la publicación y el resto del recorrido se ejecutan en la aplicación real.
+PERSISTENCIA
+Room versión 3: siete tablas de negocio y una auxiliar estado_catalogo.
+Hay migraciones para versiones 1 y 2, sin borrado destructivo.
+Administrador: admin@cloishop.test / CloiAdmin2026!
+El cliente se registra desde la aplicación. La demostración entre cuentas se
+hace en la misma instalación porque Room y las fotos permanecen locales.
 
-COMPROBACIÓN MANUAL ADICIONAL
-Se abrió la cámara nativa del emulador desde Tomar foto, se tomó y confirmó
-una captura, se importó al formulario y se publicó la prenda. La publicación
-y la imagen siguieron presentes después de detener y abrir la aplicación.
-La cámara del emulador utiliza una escena de prueba, no una prenda física.
-No se ha probado en un teléfono físico ni publicado esta versión en Drive.
+ENTREGA
+Reemplaza el APK anterior de la carpeta de Drive por CloiShop.apk actualizado.
+El QR sigue abriendo la misma carpeta de Drive.
 
-ALCANCE DE LA DEMOSTRACIÓN
-Room y las fotos son locales. Administrador y cliente deben probarse
-cambiando de cuenta en el mismo dispositivo y la misma instalación.
-Instalar el APK en dos dispositivos no sincroniza sus productos ni pedidos.
-La migración no requiere desinstalar la aplicación existente.
-La carpeta del proyecto y el APK no incluyen cuentas ni fotos de pruebas.
-El administrador inicial y el catálogo base se crean al iniciar la aplicación.
-
-DOCUMENTACIÓN
-ACTUALIZACION_ADMIN.txt explica la demostración y los archivos principales.
-Los PDF anteriores describen las entregas previas. El flujo de seguimiento
-actual sustituye al editor de envíos que antes tenía la cuenta del cliente.
+Android Lint: 0 errores y 9 advertencias.

@@ -51,6 +51,52 @@ class AdminRepositoryTest {
         return repo.comprar(cliente.id, d.id, "Recibir por la tarde")
     }
 
+    @Test fun borrarPrendaConservaPedidoYRetiraTodosLosCarritos() = runBlocking {
+        val pedidoId = comprar()
+        val original = repo.dao.pedido(pedidoId, cliente.id)!!
+        val otro = repo.registrar("Otro cliente", "carrito@prueba.com", "", "Prueba123")
+        repo.agregarCarrito(cliente.id, 1, "S", 1)
+        repo.agregarCarrito(otro.id, 1, "L", 3)
+        rejects { repo.eliminarProducto(cliente.id, 1) }
+        assertNotNull(repo.dao.producto(1))
+        assertEquals(1, repo.dao.carritoActual(otro.id).size)
+        repo.eliminarProducto(admin.id, 1)
+        assertNull(repo.dao.producto(1))
+        assertTrue(repo.dao.carritoActual(cliente.id).isEmpty())
+        assertTrue(repo.dao.carritoActual(otro.id).isEmpty())
+        val historico = repo.dao.pedido(pedidoId, cliente.id)!!
+        assertEquals(original.detalles, historico.detalles)
+        assertEquals(original.pedido, historico.pedido)
+        repo.actualizarPedidoAdmin(admin.id, pedidoId, "Enviado", "Cloi Express", "BORRADO-1", "")
+        assertEquals("Enviado", repo.dao.pedido(pedidoId, cliente.id)!!.estado)
+        repo.seed()
+        assertNull(repo.dao.producto(1))
+        rejects { repo.agregarCarrito(cliente.id, 1, "M", 1) }
+    }
+
+    @Test fun catalogoVacioNoSeRepueblaYLosIdentificadoresNoSeReutilizan() = runBlocking {
+        val ids = repo.dao.productosAdmin().first().map { it.id }
+        ids.forEach { repo.eliminarProducto(admin.id, it) }
+        repo.seed()
+        assertTrue(repo.dao.productosAdmin().first().isEmpty())
+        repo.guardarProducto(admin.id, prenda())
+        val primera = repo.dao.productosAdmin().first().single()
+        assertTrue(primera.id > ids.max())
+        repo.eliminarProducto(admin.id, primera.id)
+        repo.seed()
+        repo.guardarProducto(admin.id, prenda())
+        assertTrue(repo.dao.productosAdmin().first().single().id > primera.id)
+    }
+
+    @Test fun fotoCompartidaSoloSeRetiraCuandoNingunaPrendaLaUsa() = runBlocking {
+        val p = prenda()
+        repo.guardarProducto(admin.id, p)
+        repo.guardarProducto(admin.id, p.copy(nombre = "Otra prenda"))
+        val publicaciones = repo.dao.productosAdmin().first().filter { it.imagenLocal == p.imagenLocal }
+        assertEquals("", repo.eliminarProducto(admin.id, publicaciones[0].id))
+        assertEquals(p.imagenLocal, repo.eliminarProducto(admin.id, publicaciones[1].id))
+    }
+
     @Test fun rolSeAsignaEnLaBaseYElClienteNoPuedeAdministrar() = runBlocking {
         assertTrue(admin.esAdmin); assertFalse(cliente.esAdmin)
         val p = prenda()

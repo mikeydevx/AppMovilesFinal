@@ -17,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Assert.assertFalse
 import org.utl.cloishop.data.*
 import java.io.File
 
@@ -118,6 +119,22 @@ class AdminJourneyTest {
         fill("Paquetería", "Cloi Express"); fill("Número de guía", "CLOI-CAMPUS-UI")
         click("Actualizar pedido"); waitText("Enviado")
         capture("admin_03_pedido_enviado")
+        click("Prendas")
+        val borrar = hasContentDescription("Eliminar $name")
+        rule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(borrar)
+        rule.onNode(borrar).performClick()
+        waitText("¿Eliminar esta prenda?")
+        click("Conservar")
+        rule.onNode(borrar).assertExists()
+        rule.onNode(borrar).performClick()
+        rule.onNode(hasText("Eliminar") and hasAnyAncestor(isDialog())).performClick()
+        rule.waitUntil(60_000) { rule.onAllNodes(borrar).fetchSemanticsNodes().isEmpty() }
+        rule.activityRule.scenario.recreate()
+        waitText("Tu tienda, al día")
+        runBlocking {
+            val repo = ShopRepository(ShopDatabase.get(rule.activity))
+            assertFalse(repo.dao.productosAdmin().first().any { it.nombre == name })
+        }
         logout(); login(email, "Prueba123")
         waitText("Explorar colección  →"); click("Pedidos")
         waitText("Enviado"); click("Ver detalles  →")
@@ -131,11 +148,5 @@ class AdminJourneyTest {
         click("Cuenta"); click("Mi perfil"); click("Eliminar mi cuenta")
         fill("Contraseña actual", "Prueba123"); click("Eliminar cuenta")
         waitText("Hola de nuevo")
-        runBlocking {
-            val repo = ShopRepository(ShopDatabase.get(rule.activity))
-            val p = repo.dao.productosAdmin().first().first { it.nombre == name }
-            val a = repo.login(AdminAccount.EMAIL, AdminAccount.PASSWORD)
-            repo.publicarProducto(a.id, p.id, false)
-        }
     }
 }

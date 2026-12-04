@@ -17,9 +17,13 @@ interface ShopDao {
     @Query("SELECT * FROM productos WHERE id = :id") suspend fun producto(id: Long): Producto?
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertarProductos(productos: List<Producto>)
     @Query("SELECT * FROM productos ORDER BY id DESC") fun productosAdmin(): Flow<List<Producto>>
-    @Query("SELECT COALESCE(MAX(id), 0) + 1 FROM productos") suspend fun siguienteProductoId(): Long
+    @Query("SELECT * FROM estado_catalogo WHERE id = 1") suspend fun estadoCatalogo(): EstadoCatalogo?
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun guardarEstadoCatalogo(estado: EstadoCatalogo)
     @Insert suspend fun insertarProducto(producto: Producto)
     @Update suspend fun actualizarProducto(producto: Producto)
+    @Query("DELETE FROM carrito WHERE productoId = :id") suspend fun eliminarCarritosProducto(id: Long)
+    @Query("DELETE FROM productos WHERE id = :id") suspend fun eliminarProducto(id: Long)
+    @Query("SELECT COUNT(*) FROM productos WHERE imagenLocal = :foto") suspend fun referenciasFoto(foto: String): Int
 
     @Query("SELECT * FROM direcciones WHERE usuarioId = :uid ORDER BY id DESC")
     fun direcciones(uid: Long): Flow<List<Direccion>>

@@ -26,7 +26,7 @@
     <string name="my_shipments">Mis envíos</string>
     <string name="shipments_hint">Seguimiento de tus pedidos</string>
     <string name="logout">Cerrar sesión</string>
-    <string name="brand_footer">CloiShop 1.2\nTu estilo. Tus reglas.</string>
+    <string name="brand_footer">CloiShop 1.3\nTu estilo. Tus reglas.</string>
     <string name="logout_title">¿Cerrar sesión?</string>
     <string name="logout_message">Tus datos seguirán guardados para la próxima vez que entres.</string>
     <string name="profile_subtitle">Actualiza tus datos cuando lo necesites.</string>
@@ -314,4 +314,8 @@
     <string name="camera_unavailable">No pudimos abrir la cámara. Puedes usar Elegir foto.</string>
     <string name="photo_unavailable">Foto no disponible</string>
     <string name="publish_catalog">Publicar en catálogo</string>
+    <string name="delete_product_label">Eliminar %1$s</string>
+    <string name="delete_product_title">¿Eliminar esta prenda?</string>
+    <string name="delete_product_message">Se eliminará definitivamente «%1$s» de las publicaciones y de los carritos. Los pedidos anteriores conservarán el nombre, la talla, la cantidad y el precio de compra. Esta acción no se puede deshacer.</string>
+    <string name="product_deleted">Prenda eliminada</string>
 </resources>

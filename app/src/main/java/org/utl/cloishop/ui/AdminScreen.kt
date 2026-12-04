@@ -16,6 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -41,6 +43,7 @@ fun AdminScreen(vm: ShopViewModel, configuracion: () -> Unit) {
     var filtro by rememberSaveable { mutableStateOf("Todo") }
     var salir by remember { mutableStateOf(false) }
     var eliminarGuia by remember { mutableStateOf<Envio?>(null) }
+    var eliminarPrenda by remember { mutableStateOf<Producto?>(null) }
     val lista = rememberLazyListState()
     val scope = rememberCoroutineScope()
     Scaffold(topBar = {
@@ -85,13 +88,19 @@ fun AdminScreen(vm: ShopViewModel, configuracion: () -> Unit) {
                                 Text(dinero(p.precioCentavos), style = MaterialTheme.typography.titleMedium)
                                 Etiqueta(stringResource(if (p.publicado) R.string.published else R.string.hidden))
                                 Text("${textoCatalogo(p.genero)} / ${textoCatalogo(p.categoria)}", style = MaterialTheme.typography.bodySmall)
-                                Row {
+                                FlowRow {
                                     TextButton(onClick = {
                                         editar = p.id; formulario = true; formKey++
                                         scope.launch { lista.animateScrollToItem(3) }
                                     }, enabled = !ocupado) { Text(stringResource(R.string.edit)) }
                                     TextButton(onClick = { vm.publicarProducto(p) }, enabled = !ocupado) {
                                         Text(stringResource(if (p.publicado) R.string.hide_publication else R.string.republish))
+                                    }
+                                    val borrarLabel = stringResource(R.string.delete_product_label, nombreProducto(p.id, p.nombre))
+                                    TextButton(onClick = { eliminarPrenda = p }, enabled = !ocupado,
+                                        modifier = Modifier.semantics { contentDescription = borrarLabel },
+                                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
+                                        Text(stringResource(R.string.delete))
                                     }
                                 }
                             }
@@ -138,6 +147,12 @@ fun AdminScreen(vm: ShopViewModel, configuracion: () -> Unit) {
         dismissButton = { TextButton(onClick = { salir = false }) { Text(stringResource(R.string.back)) } })
     eliminarGuia?.let { e -> Confirmar(stringResource(R.string.delete_shipment_title), stringResource(R.string.delete_shipment_message), ocupado,
         { eliminarGuia = null }, { vm.eliminarEnvio(e); eliminarGuia = null; gestionar = null }) }
+    eliminarPrenda?.let { p -> Confirmar(stringResource(R.string.delete_product_title),
+        stringResource(R.string.delete_product_message, nombreProducto(p.id, p.nombre)), ocupado,
+        { eliminarPrenda = null }, { vm.eliminarProducto(p) {
+            eliminarPrenda = null
+            if (editar == p.id) { editar = null; formulario = false }
+        } }) }
 }
 
 @Composable

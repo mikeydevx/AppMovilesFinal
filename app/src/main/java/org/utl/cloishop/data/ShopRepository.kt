@@ -7,7 +7,10 @@ import org.utl.cloishop.R
 class ShopRepository(private val db: ShopDatabase) {
     val dao = db.dao()
     suspend fun seed() = db.withTransaction {
-        dao.insertarProductos(Catalogo.productos)
+        if (dao.estadoCatalogo() == null) {
+            dao.insertarProductos(Catalogo.productos)
+            dao.guardarEstadoCatalogo(EstadoCatalogo(siguienteId = Catalogo.productos.maxOf { it.id } + 1))
+        }
         if (dao.usuarioPorCorreo(AdminAccount.EMAIL) == null) {
             val salt = PasswordHasher.salt()
             dao.insertarUsuario(Usuario(nombre = "Administración CloiShop", correo = AdminAccount.EMAIL,
@@ -30,7 +33,11 @@ class ShopRepository(private val db: ShopDatabase) {
         validar(producto.id != 0L || producto.imagenLocal.isNotEmpty()) { R.string.photo_required }
         val nuevo = producto.copy(nombre = producto.nombre.trim(), descripcion = producto.descripcion.trim(),
             estilo = when (producto.categoria) { "Pantalones" -> "pantalon"; "Sudaderas" -> "sudadera"; "Chamarras" -> "chamarra"; else -> "playera" })
-        if (nuevo.id == 0L) dao.insertarProducto(nuevo.copy(id = dao.siguienteProductoId())) else {
+        if (nuevo.id == 0L) {
+            val estado = requireNotNull(dao.estadoCatalogo())
+            dao.insertarProducto(nuevo.copy(id = estado.siguienteId))
+            dao.guardarEstadoCatalogo(estado.copy(siguienteId = estado.siguienteId + 1))
+        } else {
             necesario(dao.producto(nuevo.id)) { R.string.err_product }
             dao.actualizarProducto(nuevo)
         }
@@ -40,6 +47,15 @@ class ShopRepository(private val db: ShopDatabase) {
         administrador(uid)
         val p = necesario(dao.producto(id)) { R.string.err_product }
         dao.actualizarProducto(p.copy(publicado = publicado))
+    }
+
+    // Los detalles de compra son instantáneas históricas y permanecen sin la publicación.
+    suspend fun eliminarProducto(uid: Long, id: Long): String = db.withTransaction {
+        administrador(uid)
+        val p = necesario(dao.producto(id)) { R.string.err_product }
+        dao.eliminarCarritosProducto(id)
+        dao.eliminarProducto(id)
+        if (p.imagenLocal.isNotEmpty() && dao.referenciasFoto(p.imagenLocal) == 0) p.imagenLocal else ""
     }
 
     private fun correo(value: String): String = value.trim().lowercase(Locale.ROOT).also {

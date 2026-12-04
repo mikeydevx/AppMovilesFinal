@@ -56,14 +56,17 @@ data class Pedido(
 )
 
 @Entity(tableName = "detalles_pedido", foreignKeys = [
-    ForeignKey(entity = Pedido::class, parentColumns = ["id"], childColumns = ["pedidoId"], onDelete = ForeignKey.CASCADE),
-    ForeignKey(entity = Producto::class, parentColumns = ["id"], childColumns = ["productoId"])
+    ForeignKey(entity = Pedido::class, parentColumns = ["id"], childColumns = ["pedidoId"], onDelete = ForeignKey.CASCADE)
 ], indices = [Index("pedidoId"), Index("productoId")])
 data class DetallePedido(
     @PrimaryKey(autoGenerate = true) val id: Long = 0, val pedidoId: Long,
     val productoId: Long, val nombre: String, val talla: String,
     val cantidad: Int, val precioCentavos: Long
 )
+
+// Inicialización y contador persistentes: una prenda borrada no reaparece ni reutiliza su ID.
+@Entity(tableName = "estado_catalogo")
+data class EstadoCatalogo(@PrimaryKey val id: Int = 1, val siguienteId: Long)
 
 @Entity(tableName = "envios", foreignKeys = [ForeignKey(
     entity = Pedido::class, parentColumns = ["id"], childColumns = ["pedidoId"], onDelete = ForeignKey.CASCADE

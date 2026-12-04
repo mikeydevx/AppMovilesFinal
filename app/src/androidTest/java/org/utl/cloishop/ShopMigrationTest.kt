@@ -45,7 +45,7 @@ class ShopMigrationTest {
                 execSQL("INSERT INTO envios VALUES(1,1,'Cloi Express','ANTERIOR-1','En preparación','Observación anterior')")
             }
         } finally { helper.close() }
-        val db = Room.databaseBuilder(context, ShopDatabase::class.java, name).addMigrations(ShopDatabase.MIGRATION_1_2).build()
+        val db = Room.databaseBuilder(context, ShopDatabase::class.java, name).addMigrations(ShopDatabase.MIGRATION_1_2, ShopDatabase.MIGRATION_2_3).build()
         try {
             val repo = ShopRepository(db)
             assertEquals("CLIENTE", repo.login("anterior@prueba.com", "Prueba123").rol)

@@ -87,6 +87,10 @@ class ShopViewModel(app: Application) : AndroidViewModel(app) {
     fun publicarProducto(p: Producto) = accion(R.string.product_saved) {
         repository.publicarProducto(requireNotNull(usuario.value).id, p.id, !p.publicado)
     }
+    fun eliminarProducto(p: Producto, done: () -> Unit) = accion(R.string.product_deleted, done) {
+        val foto = repository.eliminarProducto(requireNotNull(usuario.value).id, p.id)
+        if (foto.isNotEmpty()) ProductPhotos(getApplication()).file(foto)?.delete()
+    }
     fun actualizarPedidoAdmin(id: Long, estado: String, paqueteria: String, guia: String, observaciones: String, done: () -> Unit) = accion(R.string.order_saved, done) {
         repository.actualizarPedidoAdmin(requireNotNull(usuario.value).id, id, estado, paqueteria, guia, observaciones)
     }

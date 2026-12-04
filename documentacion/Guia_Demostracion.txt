@@ -1,4 +1,4 @@
-CloiShop 1.2 - Administración de prendas y pedidos
+﻿CloiShop 1.3 - Administración de prendas y pedidos
 4 de diciembre de 2026
 
 ACCESO
@@ -17,7 +17,8 @@ PUBLICAR ROPA
 2. Usa Tomar foto para abrir la cámara del dispositivo o Elegir foto.
 3. Completa nombre, características, precio MXN, colección, categoría y tallas.
 4. Pulsa Publicar en catálogo. La publicación aparece en el catálogo del cliente.
-5. Puedes editar una publicación u ocultarla. Ocultar conserva pedidos anteriores.
+5. Puedes editar, ocultar o eliminar una publicación. Eliminar requiere confirmación;
+   retira la prenda de los carritos y conserva los datos históricos de pedidos.
 
 PRUEBA ENTRE DOS CUENTAS, EN EL MISMO DISPOSITIVO
 1. Publica una prenda con foto como administrador.
@@ -61,3 +62,24 @@ Referencias técnicas oficiales utilizadas:
 https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContracts.TakePicture
 https://developer.android.com/training/data-storage/room/migrating-db-versions
 https://developer.android.com/jetpack/androidx/releases/exifinterface
+
+CloiShop 1.3 - Eliminación definitiva de prendas
+
+Administrador > Prendas > Tus publicaciones > Eliminar.
+Confirma el diálogo para borrar; Conservar cancela la acción.
+También puedes eliminar prendas ocultas o del catálogo inicial.
+La publicación se borra de Room y de todos los carritos.
+Su foto privada se retira si ninguna otra publicación la utiliza.
+Los pedidos, estados, guías y datos históricos de compra permanecen.
+Ocultar sigue disponible cuando solo deseas suspender una publicación.
+Las prendas eliminadas no regresan al reiniciar y sus IDs no se reutilizan.
+
+La base usa Room versión 3. La migración conserva los datos de versiones 1 y 2.
+Se mantienen las siete tablas de negocio y se añade estado_catalogo,
+una tabla auxiliar para recordar la inicialización y el siguiente ID.
+Los detalles históricos conservan productoId, nombre, talla, cantidad y precio,
+sin exigir que la publicación siga existiendo.
+
+Instala el APK 1.3 sobre la versión anterior para conservar los datos locales.
+El APK actualizado debe sustituir al anterior en la carpeta de Drive.
+El QR sigue siendo válido porque abre la misma carpeta.
